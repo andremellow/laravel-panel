@@ -9,14 +9,14 @@
         <x-panel::notice variant="warning" class="mb-6">This person was invited and has not signed in yet.</x-panel::notice>
     @endunless
 
-    <div class="grid items-start gap-6 xl:grid-cols-2">
+    <x-panel::grid>
         <x-panel::card title="Person">
-            <div class="grid gap-4 sm:grid-cols-2">
-                <div class="sm:col-span-2"><x-panel::field label="Name" name="form.name" required autocomplete="off" /></div>
+            <x-panel::grid fields>
+                <x-panel::wide><x-panel::field label="Name" name="form.name" required autocomplete="off" /></x-panel::wide>
                 <x-panel::field label="Email" name="form.email" type="email" required autocomplete="off" />
                 <x-panel::select label="Role" name="form.role" :options="$roles" />
                 <x-panel::value label="ID">{{ $form->id }}</x-panel::value>
-            </div>
+            </x-panel::grid>
         </x-panel::card>
 
         <x-panel::card title="Services" description="What this person can open.">
@@ -26,7 +26,7 @@
                 @endforeach
             </div>
         </x-panel::card>
-    </div>
+    </x-panel::grid>
 
     <x-panel::save-bar />
 </form>

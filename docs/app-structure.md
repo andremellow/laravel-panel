@@ -80,7 +80,7 @@ Pick one of these before inventing another.
 | --- | --- | --- | --- |
 | List | Many records to find | `page-bar`, `search`, `list`, `SortsAndFilters` | `PersonList` |
 | List with a side panel | Few fields for each record | The same, with `side-panel`, `panel-form`, `EditsInPanel` | `PersonList` |
-| Page of a record | Many fields, or links to others | `page-bar` with the way back, `card` in two columns, `save-bar` | `PersonEditor`, `ServiceEditor` |
+| Page of a record | Many fields, or links to others | `page-bar` with the way back, `card` in a `grid`, `save-bar` | `PersonEditor`, `ServiceEditor` |
 
 To link many records at once, such as people to a service, a second Livewire component with
 `PicksLinks` goes in a side panel. It only says what was chosen; the page saves it. It

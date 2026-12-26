@@ -108,6 +108,10 @@ Use them as `<x-panel::name>`. The comment at the top of each file says what it 
 | `icon` | A Heroicon by its name |
 | `page-bar` | The first line of a page: way back or search, and the buttons in the slot `actions` |
 | `card` | The white box, with an optional title and description |
+| `grid` | Two columns that become one on a phone: cards, or fields with `fields` |
+| `wide` | What takes both columns of a `grid` |
+| `stack` | One thing below the other: in a card, or the cards of a page with `cards` |
+| `buttons` | Buttons and links side by side |
 | `list` | A list in a card: filters, table, empty text, pages. Slots `filters`, `columns` |
 | `sort-header` | A column that sorts the list |
 | `row-link` | The name of a record in a table |
@@ -120,6 +124,7 @@ Use them as `<x-panel::name>`. The comment at the top of each file says what it 
 | `date` | A date that filters a list |
 | `search` | The search of a list |
 | `checkbox` | A checkbox or a radio button, with its text |
+| `copy` | A command or an id, with a button that copies it |
 | `value` | Something that cannot be changed, in the place of a field |
 | `save-bar` | The end of a form that is a whole page |
 | `side-panel` | A panel at the right side, for a form or a long choice |

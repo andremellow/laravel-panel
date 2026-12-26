@@ -1,13 +1,13 @@
 <div>
     <form wire:submit="save">
-        <div class="grid items-start gap-6 xl:grid-cols-2">
+        <x-panel::grid>
             <x-panel::card title="Service" description="How it appears for the people of the company.">
-                <div class="grid gap-4 sm:grid-cols-2">
+                <x-panel::grid fields>
                     <x-panel::field label="Name" name="name" required />
                     <x-panel::select label="Plan" name="plan" :options="['solo' => 'Solo', 'team' => 'Team']" />
                     <x-panel::field label="Renews on" name="renewsOn" type="date" required />
-                    <div class="sm:col-span-2"><x-panel::field label="Notes" name="notes" type="textarea" rows="3" hint="Only administrators see it." /></div>
-                </div>
+                    <x-panel::wide><x-panel::field label="Notes" name="notes" type="textarea" rows="3" hint="Only administrators see it." /></x-panel::wide>
+                </x-panel::grid>
             </x-panel::card>
 
             <x-panel::card title="Seats" description="Who uses this service.">
@@ -22,7 +22,7 @@
                     @endforeach
                 </ul>
             </x-panel::card>
-        </div>
+        </x-panel::grid>
         <x-panel::save-bar />
     </form>
 
