@@ -1,0 +1,181 @@
+/*
+ * The look of the panels. Import it after Tailwind and Flux, then set the colors of
+ * the service in :root. See the README.
+ */
+@source '../views/**/*.blade.php';
+
+/* There are no dark colors yet: Flux only uses its own when this class is on the page. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* The colors of a service. The first three are the ones to choose; the rest follows from them. */
+@layer theme {
+    :root {
+        /* Sidebar and main buttons. White text goes on it, so it has to be dark. */
+        --panel-brand: #102f50;
+        /* The open page in the menu, and the button of the sign-in page. */
+        --panel-highlight: #f5ae48;
+        /* Text links and the outline of what has the focus. */
+        --panel-link: #2a6ea6;
+
+        --panel-on-brand: white;
+        --panel-on-highlight: var(--panel-brand);
+        --panel-brand-soft: color-mix(in oklab, var(--panel-brand) 84%, white);
+        --panel-highlight-soft: color-mix(in oklab, var(--panel-highlight) 78%, white);
+
+        --panel-canvas: #f4f6f8;
+        --panel-text: #172436;
+        --panel-muted: #5f6e7e;
+        --panel-line: #dfe5eb;
+        --panel-track: #edf1f5;
+
+        /* The two series of a chart. Checked for color-blind separation and for contrast on white. */
+        --panel-series-a: #2a6ea6;
+        --panel-series-b: #c77a12;
+
+        --panel-menu: 264px;
+        --panel-rail: 64px;
+    }
+}
+
+/* "inline", so bg-panel-brand and the others follow the variables above. */
+@theme inline {
+    --color-panel-brand: var(--panel-brand);
+    --color-panel-brand-soft: var(--panel-brand-soft);
+    --color-panel-highlight: var(--panel-highlight);
+    --color-panel-link: var(--panel-link);
+    --color-panel-canvas: var(--panel-canvas);
+    --color-panel-text: var(--panel-text);
+    --color-panel-muted: var(--panel-muted);
+    --color-panel-line: var(--panel-line);
+    --color-panel-track: var(--panel-track);
+}
+
+@theme {
+    --color-accent: var(--panel-brand);
+    --color-accent-content: var(--panel-brand-soft);
+    --color-accent-foreground: var(--panel-on-brand);
+
+    /* The grays of Flux with some blue, and one red that reads well on white. */
+    --color-zinc-50: var(--color-slate-50);
+    --color-zinc-100: var(--color-slate-100);
+    --color-zinc-200: var(--color-slate-200);
+    --color-zinc-300: var(--color-slate-300);
+    --color-zinc-400: var(--color-slate-400);
+    --color-zinc-500: var(--color-slate-500);
+    --color-zinc-600: var(--color-slate-600);
+    --color-zinc-700: var(--color-slate-700);
+    --color-zinc-800: var(--color-slate-800);
+    --color-zinc-900: var(--color-slate-900);
+    --color-zinc-950: var(--color-slate-950);
+    --color-red-500: #b3261e;
+    --color-red-600: #961c15;
+}
+
+/* In the base layer so a bg-* utility on <body> (the sign-in page) can override it. */
+@layer base {
+    body { background: var(--panel-canvas); color: var(--panel-text); }
+
+    /* Text for screen readers only is positioned. Without this, the text of rows that are
+       scrolled out of a list still makes the page itself longer, with nothing to see there. */
+    .overflow-x-auto, .overflow-y-auto, ui-table-scroll-area { position: relative; }
+}
+
+/* In the components layer so the utilities a page adds to a component win. */
+@layer components {
+    .panel-card { border: 1px solid var(--panel-line); border-radius: 1.25rem; background: white; box-shadow: 0 14px 35px color-mix(in srgb, var(--panel-brand) 7%, transparent); }
+
+    .panel-kicker { font-size: .68rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--panel-brand-soft); }
+
+    .panel-link { font-size: .75rem; font-weight: 700; color: var(--panel-link); }
+    .panel-link:hover { text-decoration: underline; }
+
+    /* A name in a table that opens the record. */
+    .panel-row-link { text-align: left; font-weight: 600; color: var(--panel-brand-soft); overflow-wrap: anywhere; }
+    .panel-row-link:hover { text-decoration: underline; }
+
+    :is(.panel-link, .panel-row-link):focus-visible { outline: 2px solid var(--panel-link); outline-offset: 2px; border-radius: 2px; }
+
+    /* A state. "missing" also has a dashed border, so color is never the only cue. */
+    .panel-chip { display: inline-block; border: 1px solid transparent; border-radius: .4rem; padding: .1rem .4rem; font-size: .6875rem; font-weight: 700; white-space: nowrap; }
+    .panel-chip.is-ok { background: #e3f0ea; color: #14603a; }
+    .panel-chip.is-missing { border: 1px dashed #b06a00; background: white; color: #8a5200; }
+    .panel-chip.is-neutral { background: var(--panel-track); color: var(--panel-brand-soft); }
+
+    .panel-swatch { display: inline-block; width: .7rem; height: .7rem; border-radius: 3px; flex-shrink: 0; }
+
+    /* Drag handle of a row that can be moved. */
+    .panel-handle { flex-shrink: 0; border-radius: .4rem; padding: .5rem .2rem; color: var(--panel-muted); cursor: grab; }
+    .panel-handle:hover { background: var(--panel-track); color: var(--panel-text); }
+    .panel-handle:focus-visible { outline: 2px solid var(--panel-link); }
+
+    /* Checkboxes and radio buttons look like the ones of Flux, but stay the browser's own: a list
+       that is filtered, or split in two, keeps what is checked outside of what it shows. */
+    .panel-check {
+        appearance: none; width: 1.125rem; height: 1.125rem; flex-shrink: 0; border: 1px solid var(--color-zinc-300); border-radius: .3rem;
+        background: white center / 100% no-repeat; box-shadow: 0 1px 2px rgb(0 0 0 / 5%); print-color-adjust: exact;
+    }
+    .panel-check:checked, .panel-check:indeterminate { border-color: transparent; background-color: var(--color-accent); box-shadow: none; }
+    .panel-check:checked { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 8.5 2.7 2.7L12 5.3'/%3E%3C/svg%3E"); }
+    .panel-check:indeterminate { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' stroke='white' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4.5 8h7'/%3E%3C/svg%3E"); }
+    .panel-check[type='radio'] { border-radius: 50%; }
+    .panel-check[type='radio']:checked { background-image: radial-gradient(white 28%, transparent 32%); }
+    .panel-check:disabled { opacity: .5; }
+    .panel-check:focus-visible { outline: 2px solid var(--panel-link); outline-offset: 2px; }
+
+    /* The menu: complete, or a rail of icons. Below 64rem the page always leaves room
+       for the rail only, and the complete menu opens over it. */
+    .panel-shell { grid-template-columns: var(--panel-menu) minmax(0, 1fr); }
+    #panel-menu { width: var(--panel-menu); padding-inline: 1rem; background: var(--panel-brand); color: var(--panel-on-brand); }
+    .panel-menu-links { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--panel-on-brand) 25%, transparent) transparent; }
+    .panel-menu-section { margin-top: 1.5rem; padding-inline: .75rem; font-size: .625rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: color-mix(in srgb, var(--panel-on-brand) 60%, transparent); }
+    .panel-menu-backdrop { display: none; position: fixed; inset: 0; z-index: 35; background: color-mix(in srgb, var(--panel-brand) 45%, transparent); }
+
+    .panel-nav-link {
+        display: flex; align-items: center; gap: .75rem; border-radius: .8rem;
+        padding: .7rem .85rem; color: color-mix(in srgb, var(--panel-on-brand) 70%, transparent); transition: .18s ease;
+    }
+    .panel-nav-link:hover { background: color-mix(in srgb, var(--panel-on-brand) 7%, transparent); color: var(--panel-on-brand); }
+    .panel-nav-link.is-active { background: color-mix(in srgb, var(--panel-highlight) 15%, transparent); color: var(--panel-highlight-soft); }
+    .panel-nav-link:focus-visible { outline: 2px solid var(--panel-highlight-soft); outline-offset: -2px; }
+
+    /* The names next to the icons are only needed when the menu does not show them. */
+    [data-panel-menu='full'] #panel-menu [data-flux-tooltip-content] { display: none; }
+
+    [data-panel-menu='rail'] {
+        .panel-shell { grid-template-columns: var(--panel-rail) minmax(0, 1fr); }
+        #panel-menu { width: var(--panel-rail); padding-inline: .5rem; }
+        .panel-menu-full { display: none; }
+        .panel-menu-toggle { width: 100%; }
+        .panel-menu-section { margin: .75rem .5rem 0; border-top: 1px solid color-mix(in srgb, var(--panel-on-brand) 12%, transparent); padding: 0; }
+        .panel-menu-links { scrollbar-width: none; }
+        .panel-nav-link { width: 100%; justify-content: center; padding-inline: 0; }
+        /* Hidden from sight only: screen readers still say the name of the page. */
+        .panel-menu-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    }
+
+    @media (width < 64rem) {
+        .panel-shell { grid-template-columns: var(--panel-rail) minmax(0, 1fr); }
+        [data-panel-menu='full'] .panel-menu-backdrop { display: block; }
+    }
+}
+
+/* Not in a layer: these change what Flux itself sets with utilities. */
+
+.panel-highlight-button[data-flux-button] { background: var(--panel-highlight); color: var(--panel-on-highlight); font-weight: 700; }
+.panel-highlight-button[data-flux-button]:hover { background: var(--panel-highlight-soft); }
+
+/* Tables of Flux keep their text on one line; here long names may wrap.
+   With only a minimum width, the columns of a fixed table do not fill it. */
+[data-flux-table] { width: 100%; white-space: normal; }
+[data-flux-column] { font-size: .75rem; color: var(--panel-muted); vertical-align: bottom; }
+[data-flux-cell] { font-size: .8125rem; padding-block: .625rem; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+[data-flux-cell]:not(.text-slate-500) { color: var(--panel-text); }
+[data-flux-rows] [data-flux-row]:hover { background: var(--color-slate-50); }
+
+/* The Flux side panel: wider than its own, with a header and a footer that stay in place. */
+.panel-side[data-flux-flyout] { width: min(44rem, 100%); max-width: none; height: 100dvh; overflow: hidden; padding: 0; color: var(--panel-text); }
+/* Its closed dialog takes no place, so it does not count when the buttons of a row are spread. */
+[data-flux-modal] { display: contents; }
+[data-flux-modal] > dialog::backdrop { background: color-mix(in srgb, var(--panel-brand) 45%, transparent); }
+
+[x-cloak] { display: none !important; }

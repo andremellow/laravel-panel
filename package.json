@@ -1,0 +1,11 @@
+{
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "build": "tailwindcss -i workbench/resources/css/demo.css -o workbench/public/build/demo.css --minify"
+    },
+    "devDependencies": {
+        "@tailwindcss/cli": "^4",
+        "tailwindcss": "^4"
+    }
+}

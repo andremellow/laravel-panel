@@ -1,0 +1,11 @@
+providers:
+  # Flux first, as Laravel discovers them: it has to see a tag before Livewire changes its wire:key.
+  - Flux\FluxServiceProvider
+  - Livewire\LivewireServiceProvider
+  - AndreMellow\Panel\PanelServiceProvider
+  - Workbench\App\WorkbenchServiceProvider
+env:
+  - APP_NAME="Northwind"
+  - APP_DEBUG=false
+  - SESSION_DRIVER=file
+  - CACHE_STORE=file

@@ -1,0 +1,10 @@
+.DS_Store
+/vendor
+/node_modules
+/workbench/public/build
+/workbench/storage
+composer.lock
+.env
+.phpunit.cache
+.phpunit.result.cache
+auth.json

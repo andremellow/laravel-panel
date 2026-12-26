@@ -1,0 +1,6 @@
+@import 'tailwindcss';
+@import '../../../vendor/livewire/flux/dist/flux.css';
+@import '../../../resources/css/panel.css';
+
+@source '../views/**/*.blade.php';
+@source '../../app/**/*.php';
