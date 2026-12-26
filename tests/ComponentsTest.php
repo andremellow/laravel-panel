@@ -43,6 +43,7 @@ it('escapes what the app gives it', function (string $blade) {
     '<x-panel::card :title="$bad" :description="$bad" />',
     '<x-panel::checkbox :label="$bad" :description="$bad" />',
     '<x-panel::value label="a">{{ $bad }}</x-panel::value>',
+    '<x-panel::copy :label="$bad" :value="$bad" :hint="$bad" />',
     '<x-panel::confirm :label="$bad" :title="$bad" action="go" />',
     '<x-panel::save-bar :pending="[$bad]" />',
     '<x-panel::bar :label="$bad" :value="1" :max="2" />',
@@ -50,6 +51,21 @@ it('escapes what the app gives it', function (string $blade) {
     '<x-panel::handle :id="$bad" :name="$bad" :position="1" action="move" />',
     '<x-panel::dropdown :label="$bad" :options="[$bad => $bad]" />',
 ]);
+
+it('puts cards and fields in two columns, and what is wide in both', function () {
+    expect(Blade::render('<x-panel::grid class="mt-6"><x-panel::wide>a</x-panel::wide></x-panel::grid>'))->toContain('xl:grid-cols-2', 'mt-6', 'col-span-full')
+        ->and(Blade::render('<x-panel::grid fields>a</x-panel::grid>'))->toContain('sm:grid-cols-2')->not->toContain('xl:');
+});
+
+it('offers to copy a text that cannot be changed', function () {
+    expect(Blade::render('<x-panel::copy label="Command" value="run this" hint="Once." />'))
+        ->toContain('Command', 'value="run this"', 'readonly', 'Once.', 'clipboard');
+});
+
+it('gives a list a title', function () {
+    expect(Blade::render('<x-panel::list title="People" :records="collect()" empty="Nobody yet."><x-slot:columns>a</x-slot:columns></x-panel::list>'))
+        ->toContain('<h2 class="text-base font-bold">People</h2>', 'Nobody yet.');
+});
 
 it('explains every component at its top, and names it in the README', function () {
     $readme = File::get(__DIR__.'/../README.md');
