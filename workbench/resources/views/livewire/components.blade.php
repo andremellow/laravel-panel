@@ -48,6 +48,17 @@
         </x-panel::stack>
     </x-panel::card>
 
+    <x-panel::card title="Steps">
+        <x-panel::steps>
+            <x-panel::step number="1" title="Create it" state="done" />
+            <x-panel::step number="2" title="Install it" state="now">
+                <p>Run these in your project.</p>
+                <x-panel::code label="Terminal" :value="'composer require example/package\nphp artisan example:install svc-0123456789abcdef.a-long-code-that-goes-on-to-the-next-line'" />
+            </x-panel::step>
+            <x-panel::step number="3" title="Use it" state="later">After installing.</x-panel::step>
+        </x-panel::steps>
+    </x-panel::card>
+
     <x-panel::card title="Bars">
         <x-panel::legend :items="['This year' => 'var(--panel-series-a)', 'Last year' => 'var(--panel-series-b)']" />
         <div class="space-y-1.5">

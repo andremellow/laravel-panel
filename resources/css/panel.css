@@ -101,6 +101,13 @@
     .panel-chip.is-missing { border: 1px dashed #b06a00; background: white; color: #8a5200; }
     .panel-chip.is-neutral { background: var(--panel-track); color: var(--panel-brand-soft); }
 
+    .panel-step { display: flex; width: 1.75rem; height: 1.75rem; flex-shrink: 0; align-items: center; justify-content: center; border-radius: 50%; font-size: .75rem; font-weight: 700; background: var(--panel-brand); color: var(--panel-on-brand); }
+    .panel-step.is-done { background: #e3f0ea; color: #14603a; }
+    .panel-step.is-now { background: var(--panel-highlight); color: var(--panel-on-highlight); }
+    .panel-step.is-later { background: var(--panel-track); color: var(--panel-muted); }
+
+    .panel-code { overflow: hidden; border: 1px solid var(--panel-line); border-radius: .75rem; background: var(--panel-canvas); color: var(--panel-text); }
+
     .panel-swatch { display: inline-block; width: .7rem; height: .7rem; border-radius: 3px; flex-shrink: 0; }
 
     /* Drag handle of a row that can be moved. */
