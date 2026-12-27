@@ -106,6 +106,11 @@
     .panel-step.is-now { background: var(--panel-highlight); color: var(--panel-on-highlight); }
     .panel-step.is-later { background: var(--panel-track); color: var(--panel-muted); }
 
+    .panel-choice { display: flex; width: 100%; min-height: 4rem; align-items: center; gap: .875rem; border: 1px solid var(--panel-line); border-radius: .75rem; padding: .75rem 1rem; background: white; color: var(--panel-text); text-align: left; cursor: pointer; }
+    .panel-choice:hover { background: var(--panel-canvas); }
+    .panel-choice:focus-visible { outline: 2px solid var(--panel-link); outline-offset: 2px; }
+    .panel-choice[aria-pressed="true"] { border-color: var(--panel-brand); box-shadow: inset 0 0 0 1px var(--panel-brand); }
+
     .panel-code { overflow: hidden; border: 1px solid var(--panel-line); border-radius: .75rem; background: var(--panel-canvas); color: var(--panel-text); }
 
     .panel-swatch { display: inline-block; width: .7rem; height: .7rem; border-radius: 3px; flex-shrink: 0; }

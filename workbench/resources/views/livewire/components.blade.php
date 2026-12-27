@@ -48,6 +48,13 @@
         </x-panel::stack>
     </x-panel::card>
 
+    <x-panel::card title="Choices">
+        <x-panel::choices label="Framework">
+            <x-panel::choice label="Laravel" description="PHP" selected><x-panel::logo name="laravel" /></x-panel::choice>
+            <x-panel::choice label="Laravel" description="Not chosen"><x-panel::logo name="laravel" /></x-panel::choice>
+        </x-panel::choices>
+    </x-panel::card>
+
     <x-panel::card title="Steps">
         <x-panel::steps>
             <x-panel::step number="1" title="Create it" state="done" />
