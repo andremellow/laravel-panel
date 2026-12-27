@@ -44,6 +44,8 @@ it('escapes what the app gives it', function (string $blade) {
     '<x-panel::checkbox :label="$bad" :description="$bad" />',
     '<x-panel::value label="a">{{ $bad }}</x-panel::value>',
     '<x-panel::copy :label="$bad" :value="$bad" :hint="$bad" />',
+    '<x-panel::code :label="$bad" :value="$bad" />',
+    '<x-panel::step :number="$bad" :title="$bad">{{ $bad }}</x-panel::step>',
     '<x-panel::confirm :label="$bad" :title="$bad" action="go" />',
     '<x-panel::save-bar :pending="[$bad]" />',
     '<x-panel::bar :label="$bad" :value="1" :max="2" />',
@@ -60,6 +62,18 @@ it('puts cards and fields in two columns, and what is wide in both', function ()
 it('offers to copy a text that cannot be changed', function () {
     expect(Blade::render('<x-panel::copy label="Command" value="run this" hint="Once." />'))
         ->toContain('Command', 'value="run this"', 'readonly', 'Once.', 'clipboard');
+});
+
+it('copies several commands exactly as they are, and has nothing to copy in an example', function () {
+    expect(Blade::render('<x-panel::code label="Terminal" :value="$value" />', ['value' => "one\ntwo"]))
+        ->toContain("<code x-ref=\"code\">one\ntwo</code>", 'clipboard', 'aria-label="Copy: Terminal"')
+        ->and(Blade::render('<x-panel::code label="Terminal" value="one" example />'))->toContain('one')->not->toContain('<button', 'x-data');
+});
+
+it('says which step is done and which one is next, not only with color', function () {
+    expect(Blade::render('<x-panel::step number="1" title="Create" state="done" />'))->toContain('(done)')->not->toContain('aria-current')
+        ->and(Blade::render('<x-panel::step number="2" title="Install" state="now">Run it.</x-panel::step>'))->toContain('aria-current="step"', 'Run it.')
+        ->and(Blade::render('<x-panel::step number="3" title="Use" />'))->not->toContain('aria-current', 'is-');
 });
 
 it('gives a list a title', function () {

@@ -125,6 +125,9 @@ Use them as `<x-panel::name>`. The comment at the top of each file says what it 
 | `search` | The search of a list |
 | `checkbox` | A checkbox or a radio button, with its text |
 | `copy` | A command or an id, with a button that copies it |
+| `code` | Commands on several lines, with a button that copies them, or only an `example` to read |
+| `steps` | What to do, in order |
+| `step` | One of the `steps`, with its number and, if it helps, `state`: `done`, `now` or `later` |
 | `value` | Something that cannot be changed, in the place of a field |
 | `save-bar` | The end of a form that is a whole page |
 | `side-panel` | A panel at the right side, for a form or a long choice |
