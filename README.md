@@ -126,6 +126,9 @@ Use them as `<x-panel::name>`. The comment at the top of each file says what it 
 | `checkbox` | A checkbox or a radio button, with its text |
 | `copy` | A command or an id, with a button that copies it |
 | `code` | Commands on several lines, with a button that copies them, or only an `example` to read |
+| `choices` | A few options to pick one from, side by side |
+| `choice` | One of the `choices`: a large button with a `label`, a `logo` or an icon in its slot, and `selected` |
+| `logo` | The logo of a language or framework by its `name`. For now only `laravel` |
 | `steps` | What to do, in order |
 | `step` | One of the `steps`, with its number and, if it helps, `state`: `done`, `now` or `later` |
 | `value` | Something that cannot be changed, in the place of a field |

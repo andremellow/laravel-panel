@@ -45,6 +45,9 @@ it('escapes what the app gives it', function (string $blade) {
     '<x-panel::value label="a">{{ $bad }}</x-panel::value>',
     '<x-panel::copy :label="$bad" :value="$bad" :hint="$bad" />',
     '<x-panel::code :label="$bad" :value="$bad" />',
+    '<x-panel::choices :label="$bad" />',
+    '<x-panel::choice :label="$bad" :description="$bad" />',
+    '<x-panel::logo :name="$bad" />',
     '<x-panel::step :number="$bad" :title="$bad">{{ $bad }}</x-panel::step>',
     '<x-panel::confirm :label="$bad" :title="$bad" action="go" />',
     '<x-panel::save-bar :pending="[$bad]" />',
@@ -68,6 +71,12 @@ it('copies several commands exactly as they are, and has nothing to copy in an e
     expect(Blade::render('<x-panel::code label="Terminal" :value="$value" />', ['value' => "one\ntwo"]))
         ->toContain("<code x-ref=\"code\">one\ntwo</code>", 'clipboard', 'aria-label="Copy: Terminal"')
         ->and(Blade::render('<x-panel::code label="Terminal" value="one" example />'))->toContain('one')->not->toContain('<button', 'x-data');
+});
+
+it('says which choice is made, not only with color', function () {
+    expect(Blade::render('<x-panel::choices label="Framework"><x-panel::choice label="Laravel" wire:click="choose" selected><x-panel::logo name="laravel" /></x-panel::choice></x-panel::choices>'))
+        ->toContain('role="group"', 'aria-label="Framework"', 'aria-pressed="true"', 'wire:click="choose"', '#FF2D20', 'data-flux-icon')
+        ->and(Blade::render('<x-panel::choice label="Laravel" />'))->toContain('aria-pressed="false"')->not->toContain('<svg');
 });
 
 it('says which step is done and which one is next, not only with color', function () {
